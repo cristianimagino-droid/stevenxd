@@ -1,0 +1,141 @@
+/* ====== ESTILO GENERAL ====== */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(120deg, #f2f4f8, #e6f0ff, #fef6ff);
+  background-size: 300% 300%;
+  animation: gradientMove 10s ease infinite;
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Animación del fondo */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Animación de entrada suave */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1, h2, p, li, a, img {
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+/* ====== ENCABEZADO ====== */
+header {
+  background-color: #6c63ff;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  width: 100%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+/* ====== MENÚ DE NAVEGACIÓN ====== */
+.nav-bar {
+  background-color: #333;
+  width: 100%;
+  text-align: center;
+  padding: 10px 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.nav-bar a {
+  color: white;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: 600;
+  position: relative;
+  transition: color 0.3s;
+}
+
+/* Efecto hover moderno */
+.nav-bar a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 3px;
+  left: 0;
+  bottom: -5px;
+  background: #6c63ff;
+  transition: width 0.3s ease;
+}
+
+.nav-bar a:hover {
+  color: #a3c4f3;
+}
+
+.nav-bar a:hover::after {
+  width: 100%;
+}
+
+/* ====== SECCIONES ====== */
+.section {
+  padding: 30px;
+  text-align: center;
+  width: 90%;
+  max-width: 800px;
+  background: rgba(157, 210, 228, 0.8);
+  margin: 20px auto;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(102, 171, 176, 0.1);
+}
+
+/* ====== IMÁGENES ====== */
+.imagenes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+}
+
+.imagenes img {
+  width: 250px;
+  border-radius: 15px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.imagenes img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(96, 186, 171, 0.2);
+}
+
+/* ====== PIE DE PÁGINA ====== */
+footer {
+  background-color: #6e69c0;
+  color: rgb(135, 223, 247);
+  text-align: center;
+  padding: 15px;
+  width: 100%;
+  margin-top: auto;
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 22px;
+  }
+
+  .imagenes img {
+    width: 90%;
+  }
+
+  .section {
+    padding: 20px;
+  }
+}
